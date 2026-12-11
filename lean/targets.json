@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-212939-4F18-FullAffineSpanNonconvexLowComplexityWindow",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Kari and Moutot asked whether every nonperiodic configuration of low complexity for a finite nonconvex window has its window contained in a coset of a proper finite-index sublattice. Establish the negative answer. There exist a finite alphabet $A$, a finite nonconvex window $D\\subseteq\\mathbb{Z}^2$, and a configuration $c\\colon\\mathbb{Z}^2\\to A$ such that\n$$\n\\langle D-D\\rangle_{\\mathbb{Z}}=\\mathbb{Z}^2,\\qquad\nP_c(D)\\le |D|,\\qquad\n\\forall v\\in\\mathbb{Z}^2\\setminus\\{0\\}\\ \\exists x\\in\\mathbb{Z}^2\\quad c(x+v)\\ne c(x).\n$$",
+          "title": "A nonconvex low-complexity window of full affine span",
+          "value": "The counterexample shows that a low-complexity nonperiodic configuration can use a nonconvex window whose integer differences generate the entire lattice."
+        },
+        "zh": {
+          "statement": "Kari 和 Moutot 问，对于有限非凸窗口上的低复杂度非周期配置，窗口是否总包含在某个真有限指标子格的一个陪集中。证明答案是否定的。存在有限字母表 $A$、有限非凸窗口 $D\\subseteq\\mathbb{Z}^2$ 和配置 $c\\colon\\mathbb{Z}^2\\to A$，使得\n$$\n\\langle D-D\\rangle_{\\mathbb{Z}}=\\mathbb{Z}^2,\\qquad\nP_c(D)\\le |D|,\\qquad\n\\forall v\\in\\mathbb{Z}^2\\setminus\\{0\\}\\ \\exists x\\in\\mathbb{Z}^2\\quad c(x+v)\\ne c(x).\n$$",
+          "title": "满仿射张成的非凸低复杂度窗口",
+          "value": "这个反例表明，非周期配置可以在满仿射张成的非凸窗口上具有低复杂度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abhishek Khetan"
+        ],
+        "locator": "Khetan’s Theorem One dot One and its proof in Section Two, subsection Five. The introduction on pages two and three records the question from Kari and Moutot.",
+        "path": "README.md",
+        "prior_credit": "Jarkko Kari and Étienne Moutot raised the question, as reported by Khetan. Abhishek Khetan published the negative answer and credits GPT-5.5 with the construction in Section Two.",
+        "revision": "da101d8554b7bca9ddaa3fcd8958bc930300a813",
+        "sha256": "4f02e4c1b7b8cb84faf75ee04d0a05a2806f8e70b0fbcf6ca763df75240c8ade"
+      },
+      "state": "preparing",
+      "target_digest": "64dc1654d9479354883ce1fdb22ee3b4bade34c6b0df157054f9068b33a0895a"
+    }
+  }
 }
