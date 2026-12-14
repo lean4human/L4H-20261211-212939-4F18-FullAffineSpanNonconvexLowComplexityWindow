@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "There exist a finite alphabet $A$, a finite nonconvex window $D\\subseteq\\mathbb{Z}^2$, and a configuration $c\\colon\\mathbb{Z}^2\\to A$ such that",
+      "id": "finite-alphabet-window-configuration",
+      "lean_fragment": "∃ (alphabetSize : ℕ) (D : Finset (ℤ × ℤ)) (c : (ℤ × ℤ) → Fin alphabetSize),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A lattice window is convex when $D=\\operatorname{conv}_{\\mathbb{R}^2}(D)\\cap\\mathbb{Z}^2$.",
+      "id": "nonconvex-lattice-window",
+      "lean_fragment": "(∃ p : ℤ × ℤ, p ∉ D ∧\n      ((p.1 : ℝ), (p.2 : ℝ)) ∈\n        convexHull ℝ\n          ((fun q : ℤ × ℤ => ((q.1 : ℝ), (q.2 : ℝ))) '' (D : Set (ℤ × ℤ))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\langle D-D\\rangle_{\\mathbb{Z}}=\\mathbb{Z}^2",
+      "id": "full-integer-affine-span",
+      "lean_fragment": "Submodule.span ℤ {v : ℤ × ℤ | ∃ x ∈ D, ∃ y ∈ D, v = x - y} = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_c(D)\\le |D|",
+      "id": "pattern-count-bound",
+      "lean_fragment": "(Set.range (fun (v : ℤ × ℤ) (d : {x : ℤ × ℤ // x ∈ D}) =>\n      c (v + d.val))).ncard ≤ D.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\forall v\\in\\mathbb{Z}^2\\setminus\\{0\\}\\ \\exists x\\in\\mathbb{Z}^2\\quad c(x+v)\\ne c(x).",
+      "id": "no-nonzero-period",
+      "lean_fragment": "(∀ v : ℤ × ℤ, v ≠ 0 → ∃ x : ℤ × ℤ, c (x + v) ≠ c x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-44d44bc077105e93f21fe769dd8e21af9ed41cea",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the negative answer as the existence of a finite-alphabet configuration and a finite nonconvex window with full integer affine span and at most as many patterns as cells. The absence of a nonzero period is checked over the whole plane.",
+      "credit": "Jarkko Kari and Étienne Moutot raised the question as reported in the introduction to Abhishek Khetan’s second arXiv version. Khetan proves the negative answer in Theorem 1.1 and attributes the construction in Section 2 to GPT-5.5 in Section 1.4.",
+      "motivation": "The question asks whether the proper sublattice coset seen in earlier examples is forced by low complexity and absence of a period for nonconvex windows.",
+      "statement": "Kari and Moutot asked whether every nonperiodic configuration of low complexity for a finite nonconvex window has its window contained in a coset of a proper finite-index sublattice. Establish the negative answer. There exist a finite alphabet $A$, a finite nonconvex window $D\\subseteq\\mathbb{Z}^2$, and a configuration $c\\colon\\mathbb{Z}^2\\to A$ such that\n$$\n\\langle D-D\\rangle_{\\mathbb{Z}}=\\mathbb{Z}^2,\\qquad\nP_c(D)\\le |D|,\\qquad\n\\forall v\\in\\mathbb{Z}^2\\setminus\\{0\\}\\ \\exists x\\in\\mathbb{Z}^2\\quad c(x+v)\\ne c(x).\n$$",
+      "title": "A nonconvex low-complexity window of full affine span"
+    },
+    "zh": {
+      "contribution": "冻结目标把否定答案写成存在一个有限字母表配置和一个非凸有限窗口。窗口的差生成整个整数格，图样数不超过格点数，且在全平面上无非零周期。",
+      "credit": "Abhishek Khetan 在 arXiv 第二版引言转述 Jarkko Kari 和 Étienne Moutot 的提问，在定理 1.1 证明否定答案，并在第 1.4 节将第 2 节构造归功于 GPT-5.5。",
+      "motivation": "早期的非凸窗口反例都依赖真有限指标子格的陪集。原问考察低复杂度和无周期是否迫使窗口具有这一结构。",
+      "statement": "Kari 和 Moutot 问，对于有限非凸窗口上的低复杂度非周期配置，窗口是否总包含在某个真有限指标子格的一个陪集中。证明答案是否定的。存在有限字母表 $A$、有限非凸窗口 $D\\subseteq\\mathbb{Z}^2$ 和配置 $c\\colon\\mathbb{Z}^2\\to A$，使得\n$$\n\\langle D-D\\rangle_{\\mathbb{Z}}=\\mathbb{Z}^2,\\qquad\nP_c(D)\\le |D|,\\qquad\n\\forall v\\in\\mathbb{Z}^2\\setminus\\{0\\}\\ \\exists x\\in\\mathbb{Z}^2\\quad c(x+v)\\ne c(x).\n$$",
+      "title": "满仿射张成的非凸低复杂度窗口"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-212939-4F18-FullAffineSpanNonconvexLowComplexityWindow",
+  "review_scope": {
+    "boundary_cases": "非空窗口的差群秩不足时也落入真有限指标超格，故单用实线性张成会漏掉满秩真整数子格。空窗口无法给出漏格点或满足复杂度不等式。零平移排除在无周期条件外。",
+    "correspondence": {
+      "conclusion": "冻结命题的证明给出一个不落在任何真有限指标子格陪集内的反例。对此存在命题的否证会排除全部这类见证，从而肯定原问的全称判断。",
+      "correspondence": "固定窗口为图样函数的共同定义域。窗口点差的整数张成刻画排除真有限指标子格陪集。非周期用每一个非零平移至少有一处取值不同表达。",
+      "definitions": "第 2 页定义 1.1 和 1.2 给出有限窗口、低复杂度和一周期。第 3 页定义 1.4 要求窗口点差生成整个整数群。第 2 页的格点凸窗口定义等价于取窗口实凸包后再截取整数格。",
+      "hypotheses": "在二维整数平面上取有限字母表、有限非凸窗口及无非零周期的配置。原问的低复杂度阈值为图样数不超过窗口格点数。",
+      "reviewer": "site-review-qkA8gvFU_Wbu6KfBClY-ddO__ZntKyvayWaG4ryzQ0I",
+      "scope": "原提问是第 2 至 3 页的子格障碍问题。第 4 页定理 1.1 以八格构造完全回答该问题，并证明更强的轨道闭包结论。第 3.5 节另问六格精确簇的给定铺砌的轨道闭包中是否总有一周期铺砌。",
+      "source_statement": "Khetan arXiv:2607.09830v2，§1.1 第 2 至 3 页，定义 1.4 前原句为 “They raise as a direction for future study the question of whether this sublattice structure is the only obstruction.” 定义之后的表述为 “Thus finding a non-degenerate counterexample is the same as asking for a window D with full affine span together with a configuration c : Z2 → A that has low complexity with respect to D but is not 1-periodic.” 第 1 页摘要明确语境为非凸窗口的反例，并说明退化是指窗口落在真有限指标子格的一个陪集中。"
+    },
+    "dependencies": "第 1.2.1 节从第 1.2 节的式 (1.1) 推出反射窗口复杂度上界。第 2.1 节验证满整数差张成。第 2.2 至 2.5 节给出 Sturmian 砖构造、精确铺砌及非周期证明。第 1.4 节记录构造归功。",
+    "domains": "格点均在 Z²。字母表可经双射重标为 Fin n，窗口用 Finset，实凸包取整数坐标嵌入 R² 后的像。",
+    "nonvacuity": "定理 1.1 的八格簇 F 与铺砌锚点 T 给出实际见证。取反射窗口 -F 和二值指示配置。(-1,0) 在反射窗口的实凸包内而未列入窗口，且零平移保证 T 在自身的轨道闭包中。",
+    "preparer": "site-publication-44d44bc077105e93f21fe769dd8e21af9ed41cea",
+    "reviewer": "site-review-qkA8gvFU_Wbu6KfBClY-ddO__ZntKyvayWaG4ryzQ0I",
+    "source_sha256": "6e41170b9d7b51a5f049efc79460cee74886c5ba3c7e974828ce3b1ecd669af4",
+    "target_digest": "64dc1654d9479354883ce1fdb22ee3b4bade34c6b0df157054f9068b33a0895a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abhishek Khetan"
+    ],
+    "locator": "Khetan’s Theorem One dot One and its proof in Section Two, subsection Five. The introduction on pages two and three records the question from Kari and Moutot.",
+    "path": "README.md",
+    "prior_credit": "Jarkko Kari and Étienne Moutot raised the question, as reported by Khetan. Abhishek Khetan published the negative answer and credits GPT-5.5 with the construction in Section Two.",
+    "revision": "44d44bc077105e93f21fe769dd8e21af9ed41cea",
+    "sha256": "6e41170b9d7b51a5f049efc79460cee74886c5ba3c7e974828ce3b1ecd669af4"
+  },
+  "source_digest": "6e41170b9d7b51a5f049efc79460cee74886c5ba3c7e974828ce3b1ecd669af4",
+  "sources": {
+    "README.md": {
+      "sha256": "6e41170b9d7b51a5f049efc79460cee74886c5ba3c7e974828ce3b1ecd669af4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (alphabetSize : ℕ) (D : Finset (ℤ × ℤ)) (c : (ℤ × ℤ) → Fin alphabetSize),\n    (∃ p : ℤ × ℤ, p ∉ D ∧\n      ((p.1 : ℝ), (p.2 : ℝ)) ∈\n        convexHull ℝ\n          ((fun q : ℤ × ℤ => ((q.1 : ℝ), (q.2 : ℝ))) '' (D : Set (ℤ × ℤ)))) ∧\n    Submodule.span ℤ {v : ℤ × ℤ | ∃ x ∈ D, ∃ y ∈ D, v = x - y} = ⊤ ∧\n    (Set.range (fun (v : ℤ × ℤ) (d : {x : ℤ × ℤ // x ∈ D}) =>\n      c (v + d.val))).ncard ≤ D.card ∧\n    (∀ v : ℤ × ℤ, v ≠ 0 → ∃ x : ℤ × ℤ, c (x + v) ≠ c x)\n",
+    "state": "preparing",
+    "target_digest": "64dc1654d9479354883ce1fdb22ee3b4bade34c6b0df157054f9068b33a0895a"
+  },
+  "target_id": "proposition"
+}

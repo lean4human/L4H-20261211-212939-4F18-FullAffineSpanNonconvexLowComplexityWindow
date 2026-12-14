@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "整数平面含原点，故字母表大小为零时无此函数。单字母配置恒定，不能满足无周期条件。",
+      "clause": "finite-alphabet-window-configuration",
+      "conclusion": "一组见证即可给出原全称提问的反例。双射重标逐点保持相等、图样基数及周期。",
+      "definitions": "原文定义 1.1 的窗口是有限格点集，Lean 用 Finset 表示。任意有限字母表可双射重标为同大小的 Fin。",
+      "dependencies": "定义 1.1 和 1.2 给出配置、窗口与周期的域。第 1.2 节给出铺砌向二值配置的编码。",
+      "hypotheses": "配置是全域函数，每个格点都取一个字母。窗口的非凸性由紧随其后的合取项表达。",
+      "nonvacuity": "定理 1.1 的见证采用二值字母表、八格反射窗口和铺砌锚点指示函数。",
+      "quantifiers": "对字母表大小、窗口及整个二维整数格上的配置作嵌套存在量化，同一组见证须满足后续全部条件。",
+      "scope_and_credit": "Khetan 第 3 页把 Kari 和 Moutot 的子格提问写成寻找配置与窗口。两种题面保留其一般见证范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "凸包含有非格点并不产生见证。空窗口的实凸包为空，单点窗口的凸包交整数格等于该单点集。",
+      "clause": "nonconvex-lattice-window",
+      "conclusion": "该条件把见证限定在原提问讨论的非凸窗口。凸包边界上的漏点也足以证明非凸。",
+      "definitions": "每个窗口格点都在自身实凸包中。存在漏掉的凸包格点恰好表示原文的格点凸性等式失败。",
+      "dependencies": "第 2 页解释格点凸窗口。第 4 页定理 1.1 明确其反射窗口非凸，第 5 页式 (2.1) 可直接核算。",
+      "hypotheses": "窗口是有限整数点集。构造实凸包前须把两个整数坐标都嵌入实数，漏点仍取整数坐标。",
+      "nonvacuity": "式 (2.1) 的 F 含 (0,0) 和 (3,0)，缺少二者线段上的 (1,0)，故反射窗口缺少 (-1,0)。",
+      "quantifiers": "对选定窗口存在一个格点 p。该点在窗口以外，且其坐标嵌入实平面后落在该窗口的凸包中。",
+      "scope_and_credit": "此处核对 Khetan 定理 1.1 的非凸反例。矩形及凸窗口上的周期性问题在引言中另行讨论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "差群若为真满秩子群，则本身有有限指标。若秩不足，可将湮灭它的原始整数线性型模二取核，得到容纳该差群的真有限指标子格。",
+      "clause": "full-integer-affine-span",
+      "conclusion": "若 D 落在子格 L 的一个陪集中，则 D 的所有点差属于 L。满张成排除一切真有限指标子格陪集。",
+      "definitions": "整数模上的子模张成等同于加法子群生成。顶元代表全体格向量，恰合定义 1.4 的满仿射张成。",
+      "dependencies": "原文定义 1.4 给出整数生成条件。由非空窗口中任选一点 d₀，窗口包含于该点加差群，得到反向的陪集等价。",
+      "hypotheses": "窗口的两点均必须属于同一个 D，生成系数为整数。该条件自然蕴含 D 非空。",
+      "nonvacuity": "第 2.1 节以差向量 (3,0)、(1,1)、(0,2) 整数组合生成两个标准基向量。反射对差向量取负，保持生成子群。",
+      "quantifiers": "每个差向量来自所选窗口内的两点。要求所有这些差向量的整数线性组合覆盖整个整数平面。",
+      "scope_and_credit": "这一项精确写出 Kari 和 Moutot 询问的子格障碍。Khetan 在第 2.1 节验证反例排除了该障碍。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空窗口会产生唯一空图样，不能满足右端为零的上界。计数还会合并不同平移产生的相同图样。",
+      "clause": "pattern-count-bound",
+      "conclusion": "图样数至多等于窗口格点数，容许相等。D.card 是该有限窗口的格点基数。",
+      "definitions": "将每份平移限制拉回固定窗口，得到 d 映到 c(v+d) 的图样。Set.range 把相等函数计为同一个图样。",
+      "dependencies": "定义 1.1 给出复杂度阈值。第 1.2.1 节由精确铺砌的唯一覆盖证明该阈值，反射把 v-a 写为 v+d。",
+      "hypotheses": "D 和字母表均有限，所以窗口到字母表的函数空间有限，图样集合也有限，ncard 可计实际图样数。",
+      "nonvacuity": "取 D 为反射簇 -F 后，按式 (1.1) 每个平移窗口恰含一个锚点。二值图样只能由这个锚点在八格中的位置决定。",
+      "quantifiers": "平移向量遍历全部二维整数格，每个平移产生一个以 D 内格点为输入的函数，图样集合对所有平移取像。",
+      "scope_and_credit": "此项使用 Khetan 的反射窗口计数论证。铺砌结构是其证明构造，冻结命题对配置的见证仍采用原问范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零向量总保持配置，故须排除。非零的坐标轴方向与斜方向均在全称量词范围内。",
+      "clause": "no-nonzero-period",
+      "conclusion": "配置的周期群只有零向量，因此得到原提问需要的非周期配置。",
+      "definitions": "按定义 1.2，周期向量须保持所有格点取值。非一周期即每个非零向量至少破坏一处取值。",
+      "dependencies": "第 11 页用模二高度、模三横向余类及横纵砖的周期群交集。第 12 页以引理 2.7 将其推广至轨道闭包。",
+      "hypotheses": "同一个定义于整个整数平面的 c 用来计算 x 与 x+v 的取值。对 v 的唯一限制是非零。",
+      "nonvacuity": "第 2.5 节先直接排除 T 的非零周期，再对其轨道闭包中的任意铺砌证明同样排除。T 对应于零平移，属于自身轨道闭包。",
+      "quantifiers": "每一个非零格向量都须有一个区分平移前后配置的格点。该格点允许随向量改变。",
+      "scope_and_credit": "Khetan 的定理 1.1 给出更强的轨道闭包结论。原子格提问的反例仅须该配置自身无非零周期。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6ee73f1fce3d21ef2dfd07b2e9cdc1cff5b703dc3dea8dd168c59cb617cbea98",
+  "repository": "lean4human/L4H-20261211-212939-4F18-FullAffineSpanNonconvexLowComplexityWindow",
+  "reviewer_operation": "site-review-qkA8gvFU_Wbu6KfBClY-ddO__ZntKyvayWaG4ryzQ0I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 是 Khetan 的 arXiv:2607.09830v2。第 2 至 3 页原句、定义 1.4 及随后给出的反例表述共同确定原提问。Kari 和 Moutot 的提问归功依赖该版的明文转述及其所引 [KM23]，所给固定材料缺 Kari 和 Moutot 论文的逐字原问与页码。对非空 D，从任意 d₀∈D 可得 D⊆d₀+⟨D−D⟩。这个生成子群若满秩且为真子群，本身便有有限指标。若秩不足，取湮灭它的原始整数线性型并模二取核，得到容纳它的真有限指标子格。反向由陪集内两点之差属于子格立即得到。所以任一满足冻结命题的见证完全否证历史提问，命题的否证则会排除全部反例。实际书面见证取 D=−F 和 c=1_T。§2.1 的式 (2.1) 给出 F 的八点及整数生成，由 (0,0) 和 (−3,0) 的线段可见 (−1,0) 是缺失格点。§1.2.1 由唯一锚点证明图样上界。§2.5 第 11 页已排除 T 自身非零周期，第 12 页完成定理 1.1 的轨道闭包论证。同版管理记录首条引文定位原问并保留两位提出者，第二条引文以 written-proof 对应定理、具体构造和反射窗口计数，第三条保留 [KM23] 书目。written-result 和 proved-in-source 与此书面解答一致。本版中英文各四个题面公式和七个假设公式与 KaTeX 0.19.1 记录的原串和显示模式一致。",
+  "source_digest": "6e41170b9d7b51a5f049efc79460cee74886c5ba3c7e974828ce3b1ecd669af4",
+  "target_id": "proposition"
+}
