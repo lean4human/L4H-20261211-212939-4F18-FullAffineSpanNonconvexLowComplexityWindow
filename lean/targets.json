@@ -31,8 +31,8 @@
         "locator": "Khetan’s Theorem One dot One and its proof in Section Two, subsection Five. The introduction on pages two and three records the question from Kari and Moutot.",
         "path": "README.md",
         "prior_credit": "Jarkko Kari and Étienne Moutot raised the question, as reported by Khetan. Abhishek Khetan published the negative answer and credits GPT-5.5 with the construction in Section Two.",
-        "revision": "da101d8554b7bca9ddaa3fcd8958bc930300a813",
-        "sha256": "4f02e4c1b7b8cb84faf75ee04d0a05a2806f8e70b0fbcf6ca763df75240c8ade"
+        "revision": "44d44bc077105e93f21fe769dd8e21af9ed41cea",
+        "sha256": "6e41170b9d7b51a5f049efc79460cee74886c5ba3c7e974828ce3b1ecd669af4"
       },
       "state": "preparing",
       "target_digest": "64dc1654d9479354883ce1fdb22ee3b4bade34c6b0df157054f9068b33a0895a"
